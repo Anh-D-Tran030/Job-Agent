@@ -1,0 +1,23 @@
+# Gate 1 — Profile & Calibration
+pyyaml>=6.0
+openai>=1.0.0
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Gate 2 — Scout + Evaluator
+python-jobspy>=0.5.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Gate 3 — Tailor
+weasyprint>=60.0
+python-docx>=1.0.0
+pdfplumber>=0.10.0
+jinja2>=3.1.0
+
+# Gate 4a — Operator
+playwright>=1.44.0
+
+# Gate 5a — Dashboard
+streamlit>=1.35.0

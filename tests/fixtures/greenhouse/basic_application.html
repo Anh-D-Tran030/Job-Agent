@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply for Software Engineer at Acme Corp</title>
+</head>
+<body data-source="Greenhouse">
+  <h1>Apply for Software Engineer</h1>
+  <p>Acme Corp</p>
+
+  <form id="application_form" method="POST" action="/confirmation" enctype="multipart/form-data">
+
+    <div class="field">
+      <label for="first_name">First Name *</label>
+      <input type="text" id="first_name" name="job_application[first_name]" required>
+    </div>
+
+    <div class="field">
+      <label for="last_name">Last Name *</label>
+      <input type="text" id="last_name" name="job_application[last_name]" required>
+    </div>
+
+    <div class="field">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="job_application[email]" required>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone *</label>
+      <input type="tel" id="phone" name="job_application[phone]" required>
+    </div>
+
+    <div class="field">
+      <label for="resume">Resume/CV *</label>
+      <input type="file" id="resume" name="job_application[resume]" accept=".pdf,.doc,.docx" required>
+    </div>
+
+    <div class="field">
+      <label for="cover_letter">Cover Letter (optional)</label>
+      <input type="file" id="cover_letter" name="job_application[cover_letter]" accept=".pdf,.doc,.docx">
+    </div>
+
+    <div class="field">
+      <label for="linkedin_url">LinkedIn Profile</label>
+      <input type="url" id="linkedin_url" aria-label="LinkedIn Profile" name="job_application[question_answers][][text_value]" data-field="linkedin">
+    </div>
+
+    <div class="field">
+      <label for="website_url">Website / Portfolio</label>
+      <input type="url" id="website_url" aria-label="Website" name="job_application[question_answers][][text_value]" data-field="website">
+    </div>
+
+    <div class="field custom-question">
+      <label for="custom_q_1">Why do you want to work at Acme Corp?</label>
+      <textarea id="custom_q_1" name="job_application[question_answers][][text_value]" rows="4"></textarea>
+    </div>
+
+    <div class="field">
+      <button type="submit" id="submit_app">Submit Application</button>
+    </div>
+
+  </form>
+</body>
+</html>

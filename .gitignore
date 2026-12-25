@@ -1,0 +1,28 @@
+# Job agent data — never commit
+calibration/
+profile.yaml
+.profile.last.yaml
+jobs.db
+jobs.db-wal
+jobs.db-shm
+outputs/
+secrets/
+*.pyc
+__pycache__/
+.env
+portal_sessions/
+*.pdf
+*.docx
+screenshots/
+
+# Agentic pipeline runtime state — local only
+.agent-context/
+
+# Editor / tool config — local only
+.claude/
+.opencode/
+
+# Personal session docs
+FLIGHT_BRIEF.md
+tools/bootstrap_session.py
+HowToUseAgent.md

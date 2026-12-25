@@ -1,0 +1,49 @@
+provider:
+  base_url: "https://openrouter.ai/api/v1"
+  data_collection: "deny"
+  default_timeout_ms: 30000
+  failure_mode: "fail_closed"
+
+calls:
+  evaluator_quick_filter:
+    model: "deepseek/deepseek-chat"
+    max_tokens: 50
+  evaluator_score:
+    model: "deepseek/deepseek-r1"
+    max_tokens: 1000
+  # Gate 3 — Tailor
+  tailor_rewrite:
+    model: "deepseek/deepseek-chat"
+    max_tokens: 1000
+  cover_letter_generation:
+    model: "deepseek/deepseek-r1"
+    max_tokens: 1500
+  jd_requirement_extraction:
+    model: "deepseek/deepseek-chat"
+    max_tokens: 300
+  company_context_filter:
+    model: "deepseek/deepseek-chat"
+    max_tokens: 400
+  # Gate 5.5 — Outcome tracking
+  outcome_email_classify:
+    model: "deepseek/deepseek-chat"
+    max_tokens: 150
+  # Gate 6 — Connection-Finder
+  connection_ranking:
+    model: "deepseek/deepseek-chat"
+    max_tokens: 400
+  connection_draft:
+    model: "deepseek/deepseek-r1"
+    max_tokens: 500
+
+embeddings:
+  claim_matching:
+    provider: "openai"
+    model: "text-embedding-3-small"
+
+thresholds:
+  tailor_threshold: 5
+  submit_threshold: 7
+
+budget:
+  daily_cap_usd: 2.00

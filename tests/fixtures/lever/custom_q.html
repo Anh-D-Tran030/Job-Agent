@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply at Acme Corp | Lever</title>
+</head>
+<body>
+  <h1>Apply at Acme Corp</h1>
+  <form id="application-form" method="post" enctype="multipart/form-data">
+    <div class="field">
+      <label for="first-name">First Name</label>
+      <input id="first-name" type="text" name="name[first]" required>
+    </div>
+    <div class="field">
+      <label for="last-name">Last Name</label>
+      <input id="last-name" type="text" name="name[last]" required>
+    </div>
+    <div class="field">
+      <!-- field: name[email] -->
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required>
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" type="tel" name="phone">
+    </div>
+    <div class="field">
+      <label for="location">Location</label>
+      <input id="location" type="text" name="location" placeholder="City, State">
+    </div>
+    <div class="field">
+      <label for="linkedin">LinkedIn URL</label>
+      <input id="linkedin" type="url" name="urls[LinkedIn]">
+    </div>
+    <div class="field">
+      <label for="portfolio">Portfolio URL</label>
+      <input id="portfolio" type="url" name="urls[Portfolio]">
+    </div>
+    <div class="field">
+      <label for="resume">Resume</label>
+      <input id="resume" type="file" name="resume" accept=".pdf,.doc,.docx">
+    </div>
+    <div class="field">
+      <label for="why-company">Why do you want to work here?</label>
+      <textarea id="why-company" name="comments[why_this_company]" rows="4"></textarea>
+    </div>
+    <div class="field">
+      <label for="distributed-systems">Describe your approach to distributed systems architecture.</label>
+      <textarea id="distributed-systems" name="custom_field[distributed_systems]" rows="6"></textarea>
+    </div>
+    <div class="field">
+      <button type="submit">Submit Application</button>
+    </div>
+  </form>
+</body>
+</html>

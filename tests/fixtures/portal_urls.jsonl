@@ -1,0 +1,15 @@
+{"url": "https://boards.greenhouse.io/atlassian/jobs/4567890", "expected": "greenhouse", "company": "Atlassian", "notes": "boards.greenhouse.io pattern"}
+{"url": "https://boards.greenhouse.io/canva/jobs/3456789", "expected": "greenhouse", "company": "Canva", "notes": "boards.greenhouse.io pattern"}
+{"url": "https://careers.greenhouse.io/company/jobs/123456", "expected": "greenhouse", "company": "Airtasker", "notes": "careers subdomain still greenhouse.io"}
+{"url": "https://jobs.lever.co/atlassian/abc12345-def6-7890-ghij-klmno1234567", "expected": "lever", "company": "Atlassian", "notes": "jobs.lever.co pattern"}
+{"url": "https://jobs.lever.co/canva/xyz98765-abc1-2345-defg-hijkl6789012", "expected": "lever", "company": "Canva", "notes": "jobs.lever.co pattern"}
+{"url": "https://jobs.lever.co/campaignmonitor/0a1b2c3d-4e5f-6789-abcd-ef0123456789", "expected": "lever", "company": "Campaign Monitor", "notes": "jobs.lever.co pattern"}
+{"url": "https://seek.myworkdayjobs.com/en-US/SeekExternal/job/Sydney/Software-Engineer_JR-001", "expected": "workday", "company": "SEEK", "notes": "myworkdayjobs.com pattern"}
+{"url": "https://commonwealthbank.wd3.myworkdayjobs.com/en-US/CBACareers/job/Sydney/Data-Analyst", "expected": "workday", "company": "Commonwealth Bank", "notes": "wd3.myworkdayjobs.com pattern"}
+{"url": "https://salesforce.wd12.myworkdayjobs.com/Salesforce/job/Sydney-NSW/Engineer", "expected": "workday", "company": "Salesforce", "notes": "workday.com domain pattern"}
+{"url": "https://www.seek.com.au/job/78901234", "expected": "seek_direct", "company": "Various", "notes": "seek.com.au direct listing"}
+{"url": "https://www.seek.com.au/job/67890123?type=standard", "expected": "seek_direct", "company": "Various", "notes": "seek.com.au with query param"}
+{"url": "https://seek.com.au/job/56789012", "expected": "seek_direct", "company": "Various", "notes": "seek.com.au without www"}
+{"url": "https://www.linkedin.com/jobs/view/3456789012", "expected": "linkedin_easy", "company": "Various", "notes": "linkedin.com/jobs pattern"}
+{"url": "https://au.linkedin.com/jobs/view/2345678901", "expected": "linkedin_easy", "company": "Various", "notes": "au.linkedin.com/jobs pattern"}
+{"url": "https://techcorp.com.au/careers/software-engineer-apply", "expected": "manual", "company": "TechCorp AU", "notes": "custom careers page — no known ATS"}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply for Software Engineer at Acme Corp | SEEK</title>
+</head>
+<body>
+  <form data-automation="apply-form" method="post" action="/apply">
+    <div>
+      <label for="firstName">First name</label>
+      <input data-automation="firstName" id="firstName" name="firstName" type="text">
+    </div>
+    <div>
+      <label for="lastName">Last name</label>
+      <input data-automation="lastName" id="lastName" name="lastName" type="text">
+    </div>
+    <div>
+      <label for="email">Email address</label>
+      <input data-automation="email" id="email" name="email" type="email">
+    </div>
+    <div>
+      <label for="phone">Phone number</label>
+      <input data-automation="phone" id="phone" name="phone" type="tel">
+    </div>
+    <div>
+      <label for="location">Location</label>
+      <input data-automation="location" id="location" name="location" type="text">
+    </div>
+    <div>
+      <label for="linkedinUrl">LinkedIn profile URL</label>
+      <input data-automation="linkedinUrl" id="linkedinUrl" name="linkedinUrl" type="url">
+    </div>
+    <div>
+      <label for="resume">Resume / CV</label>
+      <input data-automation="resumeUpload" id="resume" name="resume" type="file" accept=".pdf,.doc,.docx">
+    </div>
+    <div>
+      <button type="submit">Submit application</button>
+    </div>
+  </form>
+</body>
+</html>

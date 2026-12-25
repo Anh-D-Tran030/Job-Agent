@@ -1,0 +1,133 @@
+# profile.example.yaml — Committed schema reference. No real PII here.
+# Copy to DATA_DIR/profile.yaml (default: ~/Documents/job-agent-data/profile.yaml)
+# and fill in your real details. Never commit profile.yaml.
+#
+# Field annotations:
+#   [required]  — validate_profile.py will reject the profile if missing
+#   [optional]  — may be null or omitted
+#   type: <type> — expected Python/YAML type
+#   format: <fmt> — regex or enum constraint enforced at validation
+#   consumed_by: <layer(s)> — which agent projection(s) use this field
+
+identity:                          # [required] Candidate identity — consumed_by: operator, connections
+  name: "Your Name"                # [required] type: str
+  email: "you@example.com"         # [required] type: str  format: ^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$  consumed_by: operator, connections
+  phone: "+61 400 000 000"         # [required] type: str  format: ^\+61 4\d{2} \d{3} \d{3}$  consumed_by: operator
+  address: "Sydney, NSW"           # [optional] type: str  consumed_by: operator
+  linkedin: "https://linkedin.com/in/yourprofile"  # [optional] type: str  consumed_by: connections
+  github: "https://github.com/yourhandle"          # [optional] type: str  consumed_by: operator
+  portfolio_urls:                  # [optional] type: list[str]  consumed_by: operator
+    - "https://yoursite.com"
+
+work_auth:                         # [required] Visa and work rights — consumed_by: evaluator, operator
+  visa_type: "Your work authorisation"  # [required] type: str  consumed_by: evaluator, operator
+  expiry: null                      # [optional] type: str  format: YYYY-MM-DD  consumed_by: operator
+  sponsorship_eligibility: false            # [required] type: bool  consumed_by: evaluator
+  work_rights_statement: "Your work rights statement"  # [required] type: str  consumed_by: evaluator
+
+preferences:                       # [required] Job preferences — consumed_by: evaluator, operator
+  salary_min: 80000                # [required] type: int  constraint: > 0  consumed_by: evaluator
+  salary_expected: 95000           # [required] type: int  constraint: > 0  consumed_by: operator
+  notice_period: "2 weeks"         # [optional] type: str  consumed_by: operator
+  willing_to_relocate: false       # [optional] type: bool  consumed_by: operator
+  work_arrangement: "hybrid"       # [required] type: str  format: remote|hybrid|onsite  consumed_by: evaluator
+
+targets:                           # [required] Job targeting — consumed_by: evaluator
+  anzsco:                          # [required] type: list[{code, title, rationale}]  min length: 1
+    - code: "261313"
+      title: "Software Engineer"
+      rationale: "Main target"
+    - code: "224115"
+      title: "Data Scientist"
+      rationale: "Closest match to the degree"
+    - code: "224114"
+      title: "Data Analyst"
+      rationale: "Broad fallback, present in finance/health/logistics"
+    - code: "261312"
+      title: "Developer Programmer"
+      rationale: "Covers Python dev roles at AI startups"
+  seniority: "junior-to-mid"      # [required] type: str  format: junior|junior-to-mid|mid|senior  consumed_by: evaluator
+  locations:                       # [required] type: list[str]  consumed_by: evaluator
+    - "Sydney, NSW"
+    - "Remote AU"
+
+skills:                            # [required] Canonical skills allow-list — consumed_by: evaluator, tailor
+  - "Python"                       # All claim.skills[] must be a subset of this list (validation rule V4)
+  - "SQL"
+  - "Machine Learning"
+  - "Data Analysis"
+  - "Git"
+  - "Pandas"
+  - "NumPy"
+  - "Scikit-learn"
+  - "PyTorch"
+  - "FastAPI"
+  - "Docker"
+  - "Linux"
+  - "REST APIs"
+  - "Data Visualisation"
+  - "Statistics"
+
+claims:                            # [required] Experience claims — consumed_by: tailor, connections
+  - claim_id: "claim-001"          # [required] type: str  must be unique across all claims (V5)
+    version: 1                     # [required] type: int  monotone non-decreasing per claim_id (V6)
+    role: "Software Engineer"      # [required] type: str
+    company: "Example Corp"        # [required] type: str
+    dates:
+      start: "2023-01"             # [required] type: str  format: YYYY-MM
+      end: "2024-06"               # [required] type: str  format: YYYY-MM or "present"
+    verb: "Built"                  # [required] type: str  action verb starting the bullet
+    object: "a data pipeline"      # [required] type: str  what was built/done
+    skills:                        # [required] type: list[str]  must all be in profile.skills (V4)
+      - "Python"
+      - "SQL"
+    quantifier: "reduced latency by 40%"  # [optional] type: str  measurable outcome
+    context: "for the analytics team"     # [optional] type: str  business context
+
+education:                         # [required] Education history — consumed_by: operator
+  - institution: "University of Example"  # [required] type: str
+    degree: "Bachelor of AI"              # [required] type: str
+    gpa: null                             # [optional] type: float or null
+    honors: null                          # [optional] type: str or null
+    dates:
+      start: "2021-02"                    # [required] type: str  format: YYYY-MM
+      end: "2025-11"                      # [required] type: str  format: YYYY-MM
+
+custom_q_templates:                # [required] Template answers for ATS screening questions — consumed_by: operator
+  why_this_company: >              # [optional] type: str  {{company}} substituted at runtime
+    I'm drawn to {{company}}'s work on ... [customise per application]
+  why_this_role: >                 # [optional] type: str  {{role}} substituted at runtime
+    The {{role}} position aligns with ... [customise per application]
+  availability: "Immediately available"   # [optional] type: str
+  salary_expectation: "I'm targeting ${{salary_expected}} based on market rates"  # [optional] type: str
+  visa_status: "Your work rights statement"       # [optional] type: str
+  notice_period: "{{notice_period}}"      # [optional] type: str
+  relocation: "I am not currently willing to relocate"  # [optional] type: str
+
+networking:                        # [required] Connection-Finder config — consumed_by: connections
+  alumni_of: []                    # [optional] type: list[str]  universities for alumni outreach
+  prior_employers:                 # [optional] type: list[str]  companies for warm intro search
+    - "Example Corp"
+  tone_preferences: "professional, direct, no buzzwords"  # [optional] type: str
+  signature: "Best,\nYour Name"    # [optional] type: str  used in outreach messages
+
+voice:                             # [required] Writing style samples — consumed_by: tailor
+  samples:                         # [required] type: list[str]  min 1 sample for cover letter voice matching
+    - "Paragraph 1 of your real writing — used for cover letter voice matching"
+    - "Paragraph 2 of a different piece of writing"
+  signature: "Best,\nYour Name"   # [optional] type: str  email/letter sign-off
+
+scout:                             # [required] Scout configuration — consumed_by: scout (Gate 2)
+  curated_companies:               # [optional] type: list[{name, careers_url, ats_type}]
+    - name: "Atlassian"
+      careers_url: "https://www.atlassian.com/company/careers"
+      ats_type: "greenhouse"
+
+outcomes:                          # [required] Outcome tracking — consumed_by: operator, outcomes (Gate 5.5)
+  forwarding_address: "yourname-jobs@example.com"  # [optional] type: str  dedicated job-search inbox
+
+safety:                            # [required] Rate limits and safety flags — consumed_by: scout, operator
+  linkedin_account: "burner"                # [optional] type: str  "burner" | "main"
+  linkedin_auto_submit: false               # [required] type: bool  MUST be false until 5+ approved fills
+  linkedin_rate_limit_per_day: 10           # [optional] type: int  max LinkedIn actions per day
+  linkedin_human_hours_only: true           # [optional] type: bool  only act during waking hours

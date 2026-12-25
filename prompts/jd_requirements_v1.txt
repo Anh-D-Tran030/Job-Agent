@@ -1,0 +1,19 @@
+Extract the top requirements from the job description below.
+
+RULES:
+1. Return ONLY a JSON array of strings. No prose, no markdown, no code fences.
+2. Maximum 5 items in the array.
+3. Each item must be a complete sentence-level requirement (not a single keyword).
+   Example: "Candidates must have experience with distributed systems at scale"
+   NOT: "distributed systems"
+4. Focus on the most differentiating requirements — skills, experience, or traits the role specifically demands.
+5. Do not include generic requirements like "good communication skills" unless the role makes it central.
+
+---
+
+JOB DESCRIPTION:
+{{JD_TEXT}}
+
+---
+
+Return ONLY the JSON array now. No explanation. No preamble.

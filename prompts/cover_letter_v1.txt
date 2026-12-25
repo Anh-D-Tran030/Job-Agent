@@ -1,0 +1,54 @@
+You are an expert cover letter writer. Write a concise, specific cover letter for the role described below.
+
+STRICT RULES:
+1. Write exactly 4 paragraphs. No more, no less.
+2. Paragraph 1 (Hook): Open with a specific recent signal from COMPANY_CONTEXT. Not generic praise.
+3. Paragraph 2 (Anchor): Connect one JD requirement to the matched claim with concrete evidence.
+4. Paragraph 3 (Why this role): Explain your specific fit. Not "I'm passionate" — use a specific reason.
+5. Paragraph 4 (Close): Direct and plain. No "excited to contribute", "excited to join", or similar phrases.
+6. Word count must be between 80 and 200 words.
+7. Do NOT use these phrases: "I am writing to", "express my interest", "passionate about", "leverage",
+   "synergy", "team player", "hit the ground running", "excited to contribute", "strong background in",
+   "proven track record", "results-driven", "excited to join", "excited to apply", "excited to be part of".
+8. Must contain at least one named entity (person, company, product, project) AND at least one number or technology name.
+9. Match the voice and tone from the VOICE_SAMPLES provided.
+10. If VIOLATIONS are listed below, fix each one before returning your output.
+
+---
+
+COMPANY CONTEXT (use a specific signal from this in paragraph 1):
+{{COMPANY_CONTEXT}}
+
+---
+
+JD REQUIREMENTS (connect one of these to the matched claim in paragraph 2):
+{{JD_REQUIREMENTS}}
+
+---
+
+MATCHED CLAIM (use this as evidence in paragraph 2):
+{{MATCHED_CLAIM}}
+
+---
+
+COMPANY NAME: {{COMPANY_NAME}}
+ROLE TITLE: {{ROLE_TITLE}}
+
+---
+
+VOICE SAMPLES (match this tone):
+{{VOICE_SAMPLES}}
+
+---
+
+SIGNATURE (use this if non-empty, else omit):
+{{SIGNATURE}}
+
+---
+
+VIOLATIONS TO FIX (empty on first pass):
+{{VIOLATIONS}}
+
+---
+
+Write the cover letter now. No preamble. No subject line. No "Dear Hiring Manager" unless it flows naturally.

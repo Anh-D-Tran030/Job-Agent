@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    env_file:
+      - .env.docker
+    volumes:
+      - "${DATA_DIR:-${HOME}/Documents/job-agent-data}:/data"
+    environment:
+      DATA_DIR: /data
+    command:
+      - python
+      - main.py
+      - --all
+      - --db
+      - /data/jobs.db
+      - --profile
+      - /data/profile.yaml
+
+  dashboard:
+    build: .
+    env_file:
+      - .env.docker
+    volumes:
+      - "${DATA_DIR:-${HOME}/Documents/job-agent-data}:/data"
+    environment:
+      DATA_DIR: /data
+    command:
+      - streamlit
+      - run
+      - src/dashboard/app.py
+      - --server.port
+      - "8501"
+      - --server.headless
+      - "true"
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

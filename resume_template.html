@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="resume_styles.css">
+</head>
+<body>
+
+<div class="contact-block">
+  <div class="name">{{ identity.name }}</div>
+  <div class="contact-details">
+    {{ identity.email }}
+    {% if identity.phone %} | {{ identity.phone }}{% endif %}
+    {% if identity.linkedin %} | {{ identity.linkedin }}{% endif %}
+  </div>
+</div>
+
+{% if voice_summary %}
+<h2>Summary</h2>
+<p>{{ voice_summary }}</p>
+{% endif %}
+
+<h2>Skills</h2>
+<p>{{ skills | join(', ') }}</p>
+
+<h2>Experience</h2>
+{% for claim in claims_output %}
+<div class="experience-entry">
+  <div class="role-line"><strong>{{ claim.role }} — {{ claim.company }}</strong> <span class="dates">{{ claim.dates }}</span></div>
+  <ul>
+    <li>{{ claim.rewritten_text }}</li>
+  </ul>
+</div>
+{% endfor %}
+
+<h2>Education</h2>
+{% for edu in education %}
+<div class="education-entry">
+  <div class="edu-line"><strong>{{ edu.institution }}</strong> — {{ edu.degree }}
+    {% if edu.dates %} ({{ edu.dates }}){% endif %}
+    {% if edu.gpa and edu.gpa > 0 %} | GPA: {{ edu.gpa }}{% endif %}
+    {% if edu.honors %} | {{ edu.honors }}{% endif %}
+  </div>
+</div>
+{% endfor %}
+
+</body>
+</html>

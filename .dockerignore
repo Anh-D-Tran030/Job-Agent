@@ -1,0 +1,15 @@
+*.db
+outputs/
+secrets/
+profile.yaml
+.env
+.profile.last.yaml
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+.agent-context/
+calibration/
+*.pdf
+*.docx
+screenshots/
+.git/
